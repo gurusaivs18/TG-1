@@ -251,9 +251,6 @@ export default function Brands() {
     );
 
     elements.forEach((el) => {
-      // If it's already in (or near) the viewport on mount, reveal it
-      // immediately instead of waiting on the observer — mobile Safari/Chrome
-      // often don't fire IntersectionObserver until the first scroll event.
       const rect = el.getBoundingClientRect();
       if (rect.top < window.innerHeight && rect.bottom > 0) {
         el.classList.add("active");

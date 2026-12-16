@@ -1,245 +1,431 @@
-// import { useState, useEffect } from "react";
-// import { Link } from "react-router-dom";
-// import "../css/Pages.css";
-// import "../css/Home.css";
-
-// const EVENTS = [
-//   {
-//     id: 1,
-//     title: "GITEX Global 2025",
-//     category: "Trade Show",
-//     date: { day: "14", month: "Oct", year: "2025" },
-//     location: "Dubai World Trade Centre, UAE",
-//     desc: "Target One participated in GITEX Global 2025, showcasing our full brand portfolio including Marshall, BenQ, and AceFast to retail buyers and trade visitors.",
-//     status: "past",
-//   },
-//   {
-//     id: 2,
-//     title: "Marshall Brand Launch — UAE",
-//     category: "Brand Event",
-//     date: { day: "12", month: "Jun", year: "2025" },
-//     location: "Dubai, UAE",
-//     desc: "Official UAE launch event for Marshall's latest portable speaker lineup, held in partnership with our key retail partners.",
-//     status: "past",
-//   },
-//   {
-//     id: 3,
-//     title: "Retailer Summit 2025",
-//     category: "Partner Event",
-//     date: { day: "20", month: "Mar", year: "2025" },
-//     location: "Abu Dhabi, UAE",
-//     desc: "Annual summit bringing together Target One's top retail partners to discuss sell-out strategies, new brand introductions, and market trends.",
-//     status: "past",
-//   },
-//   {
-//     id: 4,
-//     title: "BenQ Gaming Display Showcase",
-//     category: "Brand Event",
-//     date: { day: "10", month: "Feb", year: "2025" },
-//     location: "Dubai, UAE",
-//     desc: "In-store gaming monitor showcase at Sharaf DG featuring BenQ's latest MOBIUZ gaming monitors and Zowie displays.",
-//     status: "past",
-//   },
-//   {
-//     id: 5,
-//     title: "Qatar Retail Expansion 2026",
-//     category: "Market Entry",
-//     date: { day: "15", month: "Sep", year: "2026" },
-//     location: "Doha, Qatar",
-//     desc: "Target One expanding our Qatar retail network with new brand onboarding and retailer partnerships planned for Q3 2026.",
-//     status: "upcoming",
-//   },
-//   {
-//     id: 6,
-//     title: "GITEX Global 2026",
-//     category: "Trade Show",
-//     date: { day: "13", month: "Oct", year: "2026" },
-//     location: "Dubai World Trade Centre, UAE",
-//     desc: "Join us at GITEX 2026 as we showcase our latest brand additions and B2B distribution platform to trade visitors across the GCC.",
-//     status: "upcoming",
-//   },
-// ];
-
-// const YEARS = ["All", "2026", "2025"];
-
-// export default function Events() {
-//   const [yearFilter, setYearFilter] = useState("All");
-//   const [statusFilter, setStatusFilter] = useState("All");
-
-//   useEffect(() => {
-//     const observer = new IntersectionObserver(
-//       (entries) => {
-//         entries.forEach((entry) => {
-//           if (entry.isIntersecting) entry.target.classList.add("active");
-//         });
-//       },
-//       { threshold: 0.2 },
-//     );
-//     document.querySelectorAll(".reveal-left, .reveal-right").forEach((el) => {
-//       observer.observe(el);
-//     });
-//     return () => observer.disconnect();
-//   }, []);
-
-//   const filtered = EVENTS.filter((e) => {
-//     const matchYear = yearFilter === "All" || e.date.year === yearFilter;
-//     let matchStatus = true;
-//     if (statusFilter === "Past")
-//       matchStatus = e.status === "past" && Number(e.date.year) >= 2025;
-//     else if (statusFilter === "Upcoming") matchStatus = e.status === "upcoming";
-//     return matchYear && matchStatus;
-//   });
-
-//   return (
-//     <>
-//       <section className="section reveal-left">
-//         <div className="container">
-//           <div
-//             style={{
-//               display: "flex",
-//               gap: 16,
-//               marginBottom: 40,
-//               flexWrap: "wrap",
-//               alignItems: "center",
-//             }}
-//           >
-//             <div className="events__year-filter">
-//               {YEARS.map((y) => (
-//                 <button
-//                   key={y}
-//                   className={`filter-btn ${yearFilter === y ? "filter-btn--active" : ""}`}
-//                   onClick={() => setYearFilter(y)}
-//                 >
-//                   {y}
-//                 </button>
-//               ))}
-//             </div>
-//             <div style={{ marginBottom: 0 }}>
-//               {["All", "Upcoming", "Past"].map((s) => (
-//                 <button
-//                   key={s}
-//                   className={`filter-btn ${statusFilter === s ? "filter-btn--active" : ""}`}
-//                   onClick={() => setStatusFilter(s)}
-//                 >
-//                   {s}
-//                 </button>
-//               ))}
-//             </div>
-//           </div>
-
-//           <div className="events__grid">
-//             {filtered.map((event) => (
-//               <div key={event.id} className="event-card">
-//                 <div
-//                   className="event-card__image"
-//                   style={{
-//                     background:
-//                       event.status === "upcoming"
-//                         ? "var(--color-secondary)"
-//                         : "#2a2a3a",
-//                   }}
-//                 >
-//                   <div className="event-card__date-badge">
-//                     <div className="event-card__date-day">{event.date.day}</div>
-//                     <div className="event-card__date-month">
-//                       {event.date.month} '{event.date.year.slice(2)}
-//                     </div>
-//                   </div>
-//                   <div
-//                     className={`event-card__status event-card__status--${event.status}`}
-//                   >
-//                     {event.status === "upcoming"
-//                       ? "📅 Upcoming"
-//                       : "✓ Completed"}
-//                   </div>
-//                   <div className="event-card__placeholder">
-//                     <span className="event-card__placeholder-title">
-//                       Coming Soon
-//                     </span>
-//                     <span className="event-card__placeholder-sub">
-//                       Stay tuned for more updates!
-//                     </span>
-//                   </div>
-//                 </div>
-//                 <div className="event-card__body">
-//                   <div className="event-card__category">{event.category}</div>
-//                   <h3 className="event-card__title">{event.title}</h3>
-//                   <p className="event-card__desc">{event.desc}</p>
-//                   <div className="event-card__meta">
-//                     <div className="event-card__meta-item">
-//                       📍 {event.location}
-//                     </div>
-//                     <div className="event-card__meta-item">
-//                       🗓️ {event.date.day} {event.date.month} {event.date.year}
-//                     </div>
-//                   </div>
-//                 </div>
-//               </div>
-//             ))}
-//           </div>
-
-//           {filtered.length === 0 && (
-//             <div
-//               style={{
-//                 textAlign: "center",
-//                 padding: "80px 0",
-//                 color: "var(--text-muted)",
-//               }}
-//             >
-//               No events found for this filter.
-//             </div>
-//           )}
-//         </div>
-//       </section>
-
-//       <section className="section section--gray reveal-left">
-//         <div className="container" style={{ textAlign: "center" }}>
-//           <span className="section-eyebrow">Stay Connected</span>
-//           <h2 className="section-title" style={{ marginBottom: 16 }}>
-//             Want to Meet Us at an Event?
-//           </h2>
-//           <p className="section-subtitle" style={{ margin: "0 auto 32px" }}>
-//             Reach out to connect at upcoming trade shows, brand activations, or
-//             retailer events across the GCC.
-//           </p>
-//           <Link to="/contact" className="btn btn-primary">
-//             Contact Our Team
-//           </Link>
-//         </div>
-//       </section>
-//     </>
-//   );
-// }
-
-import "../css/Home.css";
+import { useEffect, useMemo, useState } from "react";
 import "../css/Events.css";
 
+const eventsData = [
+  {
+    id: 1,
+    title: "Retail Partner Summit",
+    category: "Corporate Events",
+    date: "2027-02-15",
+    location: "Dubai, UAE",
+    description:
+      "An opportunity to connect with our valued partners, exchange ideas and explore new business opportunities.",
+    cover:
+      "https://images.unsplash.com/photo-1511578314322-379afb476865?w=1200",
+    media: [
+      {
+        type: "image",
+        src: "https://images.unsplash.com/photo-1511578314322-379afb476865?w=1200",
+      },
+      {
+        type: "image",
+        src: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1200",
+      },
+      {
+        type: "video",
+        src: "/videos/events/partner-summit.mp4",
+        poster:
+          "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=1200",
+      },
+    ],
+  },
+  {
+    id: 2,
+    title: "Technology & Innovation Expo",
+    category: "Exhibitions",
+    date: "2026-10-20",
+    location: "Dubai, UAE",
+    description:
+      "Showcasing the latest technologies, innovative products and exciting developments from our brand partners.",
+    cover:
+      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200",
+    media: [
+      {
+        type: "image",
+        src: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200",
+      },
+      {
+        type: "image",
+        src: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200",
+      },
+    ],
+  },
+  {
+    id: 3,
+    title: "Brand Experience Day",
+    category: "Brand Activities",
+    date: "2026-08-12",
+    location: "Abu Dhabi, UAE",
+    description:
+      "A special brand experience featuring product demonstrations, customer engagement and interactive activities.",
+    cover:
+      "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=1200",
+    media: [
+      {
+        type: "image",
+        src: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=1200",
+      },
+      {
+        type: "video",
+        src: "/videos/events/brand-experience.mp4",
+        poster:
+          "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200",
+      },
+    ],
+  },
+  {
+    id: 4,
+    title: "Annual Corporate Gathering",
+    category: "Corporate Events",
+    date: "2026-05-18",
+    location: "Dubai, UAE",
+    description:
+      "Celebrating teamwork, achievements and the people who contribute to our continued growth.",
+    cover:
+      "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1200",
+    media: [
+      {
+        type: "image",
+        src: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1200",
+      },
+      {
+        type: "image",
+        src: "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=1200",
+      },
+    ],
+  },
+  {
+    id: 5,
+    title: "Business Networking Meet",
+    category: "Corporate Events",
+    date: "2027-04-10",
+    location: "Sharjah, UAE",
+    description:
+      "Bringing together business professionals and partners to strengthen relationships and build new opportunities.",
+    cover:
+      "https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=1200",
+    media: [
+      {
+        type: "image",
+        src: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=1200",
+      },
+    ],
+  },
+];
+
+const filters = ["All Events", "Upcoming", "Completed", "Videos"];
+
+const formatDate = (date) =>
+  new Date(`${date}T00:00:00`).toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  });
 
 export default function Events() {
+  const [activeFilter, setActiveFilter] = useState("All Events");
+  const [selectedEvent, setSelectedEvent] = useState(null);
+  const [featuredIndex, setFeaturedIndex] = useState(0);
+
+  // Use UAE local date so event status does not depend on UTC.
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Dubai",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+
+  // The first three events appear in the featured carousel.
+  const featuredEvents = eventsData.slice(0, 3);
+  const featuredEvent = featuredEvents[featuredIndex];
+
+  const showPreviousFeatured = () => {
+    setFeaturedIndex((current) =>
+      current === 0 ? featuredEvents.length - 1 : current - 1
+    );
+  };
+
+  const showNextFeatured = () => {
+    setFeaturedIndex((current) =>
+      current === featuredEvents.length - 1 ? 0 : current + 1
+    );
+  };
+// Automatically change featured event every 5 seconds.
+useEffect(() => {
+  const interval = setInterval(() => {
+    setFeaturedIndex((current) =>
+      current === featuredEvents.length - 1 ? 0 : current + 1
+    );
+  },2000);
+
+  return () => clearInterval(interval);
+}, [featuredEvents.length]);
+  const filteredEvents = useMemo(() => {
+    return eventsData.filter((event) => {
+      const upcoming = event.date >= today;
+      const hasVideo = event.media.some((item) => item.type === "video");
+
+      if (activeFilter === "Upcoming") return upcoming;
+      if (activeFilter === "Completed") return !upcoming;
+      if (activeFilter === "Videos") return hasVideo;
+
+      return true;
+    });
+  }, [activeFilter, today]);
+
   return (
-    <>
-    
-      {/* Coming Soon */}
-      <section className="coming-soon">
-        <div className="coming-soon__content">
-          <div className="coming-soon__icon">🚀</div>
+    <main className="events-page">
+      {/* FEATURED EVENTS CAROUSEL */}
+      <section className="events-featured">
+        <img
+          key={featuredEvent.id}
+          src={featuredEvent.cover}
+          alt={featuredEvent.title}
+          className="events-featured__image"
+        />
 
-          <span className="coming-soon__eyebrow">Coming Soon</span>
+        <div className="events-featured__overlay"></div>
 
-          <h2 className="coming-soon__title">Stay Tuned for More Updates</h2>
+        <div
+          className="events-container events-featured__content"
+          key={featuredEvent.id}
+        >
+         
 
-          <p className="coming-soon__description">
-            Exciting events, activities, and new experiences are on the way.
-            Keep checking back for the latest updates from Target One.
-          </p>
+          <h1>{featuredEvent.title}</h1>
 
-          <div className="coming-soon__line"></div>
+          <p>{featuredEvent.description}</p>
 
-          <span className="coming-soon__message">
-            Something exciting is coming your way.
-          </span>
+          <div className="events-featured__meta">
+            <span>📅 {formatDate(featuredEvent.date)}</span>
+            <span>📍 {featuredEvent.location}</span>
+          </div>
+
+          <button
+            className="events-btn"
+            onClick={() => setSelectedEvent(featuredEvent)}
+          >
+            Explore Event <span>→</span>
+          </button>
+        </div>
+
+        {/* CAROUSEL CONTROLS */}
+        <div className="events-featured__controls">
+          <button
+            type="button"
+            className="events-featured__arrow"
+            onClick={showPreviousFeatured}
+            aria-label="Previous featured event"
+          >
+            &#8592;
+          </button>
+
+          <div className="events-featured__dots">
+            {featuredEvents.map((event, index) => (
+              <button
+                type="button"
+                key={event.id}
+                className={`events-featured__dot ${
+                  featuredIndex === index ? "active" : ""
+                }`}
+                onClick={() => setFeaturedIndex(index)}
+                aria-label={`Show featured event ${index + 1}`}
+                aria-current={featuredIndex === index ? "true" : undefined}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            className="events-featured__arrow"
+            onClick={showNextFeatured}
+            aria-label="Next featured event"
+          >
+            &#8594;
+          </button>
         </div>
       </section>
-    </>
+
+      {/* INTRODUCTION */}
+      <section className="events-intro">
+        <div className="events-container">
+          <span className="events-eyebrow">OUR EXPERIENCES</span>
+
+          <h2>
+            Moments That Bring
+            <span> Us Together.</span>
+          </h2>
+
+          <p>
+            From industry exhibitions and brand activations to corporate
+            gatherings and partner engagements, explore the events that bring
+            our people, partners and brands together.
+          </p>
+        </div>
+      </section>
+
+      {/* EVENT GALLERY */}
+      <section className="events-gallery">
+        <div className="events-container">
+          <div className="events-gallery__heading">
+            <div>
+              <span className="events-eyebrow">EVENT GALLERY</span>
+              <h2>Explore Our Events</h2>
+              <p>
+                Discover our latest activities, highlights and memorable
+                experiences.
+              </p>
+            </div>
+          </div>
+
+          {/* FILTERS */}
+          <div className="events-filters">
+            {filters.map((filter) => (
+              <button
+                type="button"
+                key={filter}
+                className={`events-filter ${
+                  activeFilter === filter ? "active" : ""
+                }`}
+                onClick={() => setActiveFilter(filter)}
+              >
+                {filter}
+              </button>
+            ))}
+          </div>
+
+          {/* EVENT CARDS */}
+          <div className="events-grid">
+            {filteredEvents.map((event) => {
+              const upcoming = event.date >= today;
+              const hasVideo = event.media.some(
+                (item) => item.type === "video"
+              );
+
+              return (
+               <article className="events-card" key={`event-card-${event.id}`}>
+                  <div className="events-card__image-wrap">
+                    <img
+                      src={event.cover}
+                      alt={event.title}
+                      className="events-card__image"
+                      loading="lazy"
+                    />
+
+                    <span
+                      className={`events-card__status ${
+                        upcoming ? "upcoming" : "completed"
+                      }`}
+                    >
+                      {upcoming ? "Upcoming" : "Completed"}
+                    </span>
+
+                    {hasVideo && (
+                      <span className="events-card__video">
+                        ▶ Video Available
+                      </span>
+                    )}
+
+                    <button
+                      type="button"
+                      className="events-card__view"
+                      onClick={() => setSelectedEvent(event)}
+                    >
+                      View Event →
+                    </button>
+                  </div>
+
+                  <div className="events-card__content">
+                    <span className="events-card__category">
+                      {event.category}
+                    </span>
+
+                    <h3>{event.title}</h3>
+
+                    <p>{event.description}</p>
+
+                    <div className="events-card__footer">
+                      <span>📅 {formatDate(event.date)}</span>
+                      <span>📍 {event.location}</span>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {filteredEvents.length === 0 && (
+            <div className="events-empty">
+              <h3>No events found</h3>
+              <p>Check back later for more updates.</p>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* EVENT DETAILS MODAL */}
+      {selectedEvent && (
+        <div
+          className="events-modal"
+          onClick={() => setSelectedEvent(null)}
+        >
+          <div
+            className="events-modal__content"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="events-modal__close"
+              onClick={() => setSelectedEvent(null)}
+              aria-label="Close event details"
+            >
+              ×
+            </button>
+
+            <div className="events-modal__header">
+              <span className="events-eyebrow">
+                {selectedEvent.category}
+              </span>
+
+              <h2>{selectedEvent.title}</h2>
+
+              <p>
+                📅 {formatDate(selectedEvent.date)}
+                {"  "} · {"  "}
+                📍 {selectedEvent.location}
+              </p>
+
+              <p className="events-modal__description">
+                {selectedEvent.description}
+              </p>
+            </div>
+
+            <div className="events-modal__gallery">
+              {selectedEvent.media.map((item, index) => (
+         <div
+  className="events-modal__media"
+  key={`${selectedEvent.id}-media-${index}`}
+>
+                  {item.type === "video" ? (
+                    <video
+                      src={item.src}
+                      poster={item.poster}
+                      controls
+                      preload="metadata"
+                    />
+                  ) : (
+                    <img
+                      src={item.src}
+                      alt={`${selectedEvent.title} ${index + 1}`}
+                      loading="lazy"
+                    />
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </main>
   );
 }

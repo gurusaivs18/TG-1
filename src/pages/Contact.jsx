@@ -16,11 +16,7 @@ const SUBJECTS = [
   "Other",
 ];
 
-/* ============================================================
-   OFFICE LOCATIONS
-   Only these four contact details change when switching
-   between UAE and Qatar.
-   ============================================================ */
+
 
 const LOCATIONS = {
   UAE: {
@@ -38,10 +34,6 @@ const LOCATIONS = {
   },
 };
 
-/* ============================================================
-   STRICT EMAIL VALIDATION REGEX
-   Requires a proper name@domain.tld shape
-   ============================================================ */
 const STRICT_EMAIL_REGEX =
   /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
 
@@ -49,17 +41,15 @@ export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [sendError, setSendError] = useState(false);
 
-  /* Default location is UAE */
+ 
   const [selectedLocation, setSelectedLocation] = useState("UAE");
 
   const revealRef = useRef(null);
 
-  /* Current office details */
+ 
   const currentLocation = LOCATIONS[selectedLocation];
 
-  // ============================================================
-  // Local scroll reveal
-  // ============================================================
+ 
 
   useEffect(() => {
     const el = revealRef.current;
@@ -80,10 +70,8 @@ export default function Contact() {
 
     return () => observer.disconnect();
   }, []);
-
-  // ============================================================
-  // Validation
-  // ============================================================
+  
+// validation of the form 
 
   const validationSchema = Yup.object({
     firstName: Yup.string()
@@ -185,10 +173,6 @@ export default function Contact() {
 
   return (
     <>
-      {/* ========================================================
-          PAGE HERO
-          ======================================================== */}
-
       <PageHero backgroundImage={contactHero} />
 
       {/* ========================================================
