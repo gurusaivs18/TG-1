@@ -1,3 +1,4 @@
+
 /* =========================================
    EVENTS PAGE
 ========================================= */
@@ -682,6 +683,42 @@
   }
 }
 
+/* =========================================
+   ALTERNATING LEFT-RIGHT SCROLL REVEAL
+========================================= */
+
+.events-page .reveal-left,
+.events-page .reveal-right {
+  opacity: 0;
+  transition:
+    opacity 0.85s ease,
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.events-page .reveal-left {
+  transform: translateX(-75px);
+}
+
+.events-page .reveal-right {
+  transform: translateX(75px);
+}
+
+.events-page .reveal-left.active,
+.events-page .reveal-right.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Preserve card hover movement after reveal */
+
+.events-page .events-card.reveal-left.active:hover,
+.events-page .events-card.reveal-right.active:hover {
+  transform: translateY(-7px);
+}
+
+/* Touch devices */
+
 @media (hover: none) {
   .events-card__view {
     opacity: 1;
@@ -689,14 +726,22 @@
   }
 }
 
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
   .events-card,
   .events-card__image,
   .events-btn,
   .events-filter,
   .events-featured__image,
-  .events-featured__content {
+  .events-featured__content,
+  .events-page .reveal-left,
+  .events-page .reveal-right {
     transition: none;
     animation: none;
+    opacity: 1;
+    transform: none;
   }
 }

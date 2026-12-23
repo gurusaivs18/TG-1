@@ -37,9 +37,7 @@ const SERVICES = [
   },
 ];
 
-// ── Category Modal (identical to Home.jsx) ──
-// Lists every brand inside the selected category. Clicking a logo redirects
-// to that brand's detail page on /brands.
+
 function CategoryModal({ category, brands, onClose, onSelectBrand }) {
   const handleBackdropClick = useCallback(
     (e) => {

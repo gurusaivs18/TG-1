@@ -1,3 +1,4 @@
+
 import { useEffect, useMemo, useState } from "react";
 import "../css/Events.css";
 
@@ -127,7 +128,7 @@ export default function Events() {
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [featuredIndex, setFeaturedIndex] = useState(0);
 
-  // Use UAE local date so event status does not depend on UTC.
+  // UAE local date
   const today = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Dubai",
     year: "numeric",
@@ -135,7 +136,7 @@ export default function Events() {
     day: "2-digit",
   }).format(new Date());
 
-  // The first three events appear in the featured carousel.
+  // Featured carousel
   const featuredEvents = eventsData.slice(0, 3);
   const featuredEvent = featuredEvents[featuredIndex];
 
@@ -150,20 +151,25 @@ export default function Events() {
       current === featuredEvents.length - 1 ? 0 : current + 1
     );
   };
-// Automatically change featured event every 5 seconds.
-useEffect(() => {
-  const interval = setInterval(() => {
-    setFeaturedIndex((current) =>
-      current === featuredEvents.length - 1 ? 0 : current + 1
-    );
-  },2000);
 
-  return () => clearInterval(interval);
-}, [featuredEvents.length]);
+  // Automatically change featured event every 2 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setFeaturedIndex((current) =>
+        current === featuredEvents.length - 1 ? 0 : current + 1
+      );
+    }, 2000);
+
+    return () => clearInterval(interval);
+  }, [featuredEvents.length]);
+
+  // Event filters
   const filteredEvents = useMemo(() => {
     return eventsData.filter((event) => {
       const upcoming = event.date >= today;
-      const hasVideo = event.media.some((item) => item.type === "video");
+      const hasVideo = event.media.some(
+        (item) => item.type === "video"
+      );
 
       if (activeFilter === "Upcoming") return upcoming;
       if (activeFilter === "Completed") return !upcoming;
@@ -173,9 +179,58 @@ useEffect(() => {
     });
   }, [activeFilter, today]);
 
+  // =========================================
+  // ALTERNATING LEFT-RIGHT SCROLL REVEAL
+  // =========================================
+
+  useEffect(() => {
+    const revealElements = document.querySelectorAll(
+      ".events-page .reveal-left, .events-page .reveal-right"
+    );
+
+    // Fallback for browsers without IntersectionObserver
+    if (!("IntersectionObserver" in window)) {
+      revealElements.forEach((element) => {
+        element.classList.add("active");
+      });
+
+      return;
+    }
+
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -30px 0px",
+      }
+    );
+
+    revealElements.forEach((element) => {
+      // Avoid observing an element already revealed
+      if (!element.classList.contains("active")) {
+        revealObserver.observe(element);
+      }
+    });
+
+    return () => {
+      revealObserver.disconnect();
+    };
+  }, [activeFilter, filteredEvents.length]);
+
   return (
     <main className="events-page">
-      {/* FEATURED EVENTS CAROUSEL */}
+
+      {/* =========================================
+          FEATURED EVENTS CAROUSEL
+      ========================================= */}
+
       <section className="events-featured">
         <img
           key={featuredEvent.id}
@@ -190,7 +245,13 @@ useEffect(() => {
           className="events-container events-featured__content"
           key={featuredEvent.id}
         >
-         
+          <span className="events-eyebrow">
+            TARGET ONE EXPERIENCES
+          </span>
+
+          <span className="events-featured__tag">
+            FEATURED EVENT 0{featuredIndex + 1}
+          </span>
 
           <h1>{featuredEvent.title}</h1>
 
@@ -202,6 +263,7 @@ useEffect(() => {
           </div>
 
           <button
+            type="button"
             className="events-btn"
             onClick={() => setSelectedEvent(featuredEvent)}
           >
@@ -210,6 +272,7 @@ useEffect(() => {
         </div>
 
         {/* CAROUSEL CONTROLS */}
+
         <div className="events-featured__controls">
           <button
             type="button"
@@ -230,7 +293,9 @@ useEffect(() => {
                 }`}
                 onClick={() => setFeaturedIndex(index)}
                 aria-label={`Show featured event ${index + 1}`}
-                aria-current={featuredIndex === index ? "true" : undefined}
+                aria-current={
+                  featuredIndex === index ? "true" : undefined
+                }
               />
             ))}
           </div>
@@ -246,10 +311,15 @@ useEffect(() => {
         </div>
       </section>
 
-      {/* INTRODUCTION */}
-      <section className="events-intro">
+      {/* =========================================
+          INTRODUCTION
+      ========================================= */}
+
+      <section className="events-intro reveal-left">
         <div className="events-container">
-          <span className="events-eyebrow">OUR EXPERIENCES</span>
+          <span className="events-eyebrow">
+            OUR EXPERIENCES
+          </span>
 
           <h2>
             Moments That Bring
@@ -264,13 +334,23 @@ useEffect(() => {
         </div>
       </section>
 
-      {/* EVENT GALLERY */}
+      {/* =========================================
+          EVENT GALLERY
+      ========================================= */}
+
       <section className="events-gallery">
         <div className="events-container">
-          <div className="events-gallery__heading">
+
+          {/* GALLERY HEADING */}
+
+          <div className="events-gallery__heading reveal-right">
             <div>
-              <span className="events-eyebrow">EVENT GALLERY</span>
+              <span className="events-eyebrow">
+                EVENT GALLERY
+              </span>
+
               <h2>Explore Our Events</h2>
+
               <p>
                 Discover our latest activities, highlights and memorable
                 experiences.
@@ -279,6 +359,7 @@ useEffect(() => {
           </div>
 
           {/* FILTERS */}
+
           <div className="events-filters">
             {filters.map((filter) => (
               <button
@@ -295,15 +376,24 @@ useEffect(() => {
           </div>
 
           {/* EVENT CARDS */}
+
           <div className="events-grid">
-            {filteredEvents.map((event) => {
+            {filteredEvents.map((event, index) => {
               const upcoming = event.date >= today;
+
               const hasVideo = event.media.some(
                 (item) => item.type === "video"
               );
 
               return (
-               <article className="events-card" key={`event-card-${event.id}`}>
+                <article
+                  className={`events-card ${
+                    index % 2 === 0
+                      ? "reveal-left"
+                      : "reveal-right"
+                  }`}
+                  key={event.id}
+                >
                   <div className="events-card__image-wrap">
                     <img
                       src={event.cover}
@@ -345,14 +435,21 @@ useEffect(() => {
                     <p>{event.description}</p>
 
                     <div className="events-card__footer">
-                      <span>📅 {formatDate(event.date)}</span>
-                      <span>📍 {event.location}</span>
+                      <span>
+                        📅 {formatDate(event.date)}
+                      </span>
+
+                      <span>
+                        📍 {event.location}
+                      </span>
                     </div>
                   </div>
                 </article>
               );
             })}
           </div>
+
+          {/* EMPTY STATE */}
 
           {filteredEvents.length === 0 && (
             <div className="events-empty">
@@ -363,7 +460,10 @@ useEffect(() => {
         </div>
       </section>
 
-      {/* EVENT DETAILS MODAL */}
+      {/* =========================================
+          EVENT DETAILS MODAL
+      ========================================= */}
+
       {selectedEvent && (
         <div
           className="events-modal"
@@ -402,10 +502,10 @@ useEffect(() => {
 
             <div className="events-modal__gallery">
               {selectedEvent.media.map((item, index) => (
-         <div
-  className="events-modal__media"
-  key={`${selectedEvent.id}-media-${index}`}
->
+                <div
+                  className="events-modal__media"
+                  key={`${selectedEvent.id}-media-${index}`}
+                >
                   {item.type === "video" ? (
                     <video
                       src={item.src}
